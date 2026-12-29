@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.guangyu.cinema.mapper.MovieMapper">
+
+    <!-- 电影分页：分类使用 FIND_IN_SET 过滤，保证分页准确 -->
+    <select id="selectMoviePage" resultType="com.guangyu.cinema.entity.Movie">
+        SELECT * FROM gy_movie
+        WHERE is_deleted = 0
+        <if test="q.keyword != null and q.keyword != ''">
+            AND (
+                title LIKE CONCAT('%', #{q.keyword}, '%')
+                OR original_title LIKE CONCAT('%', #{q.keyword}, '%')
+                OR director LIKE CONCAT('%', #{q.keyword}, '%')
+                OR actors LIKE CONCAT('%', #{q.keyword}, '%')
+            )
+        </if>
+        <if test="q.category != null and q.category != ''">
+            AND FIND_IN_SET(#{q.category}, category) &gt; 0
+        </if>
+        <if test="q.status != null">
+            AND status = #{q.status}
+        </if>
+        <choose>
+            <when test='"score".equals(q.sort)'>
+                ORDER BY score DESC, heat DESC, id ASC
+            </when>
+            <when test='"heat".equals(q.sort)'>
+                ORDER BY heat DESC, score DESC, id ASC
+            </when>
+            <when test='"release".equals(q.sort)'>
+                ORDER BY release_date DESC, id ASC
+            </when>
+            <otherwise>
+                ORDER BY id ASC
+            </otherwise>
+        </choose>
+    </select>
+
+</mapper>

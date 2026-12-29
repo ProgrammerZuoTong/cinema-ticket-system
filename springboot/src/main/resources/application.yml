@@ -1,0 +1,82 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: gy-cinema
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/gy_cinema?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: ${MYSQL_PASSWORD:your_password}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  jackson:
+    time-zone: GMT+8
+    default-property-inclusion: always
+  task:
+    scheduling:
+      pool:
+        size: 2
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/*.xml
+  type-aliases-package: com.guangyu.cinema.entity
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# 业务配置
+app:
+  jwt:
+    # HS256 密钥，长度需 >= 32 字节
+    secret: gy-cinema-jwt-hs256-9f3c7a1e5b8d2c4f6a0e9d7b3c1f5a8e
+    expire-seconds: 604800
+  # 上传文件目录（相对 springboot 运行目录：项目根目录/uploads）
+  upload-dir: ../uploads
+  # 电子票二维码中使用的站点地址（扫码打开票据页）
+  public-base-url: ${PUBLIC_BASE_URL:http://localhost:5173}
+  # 图形验证码（仅找回密码使用；登录/注册走账号密码校验）
+  captcha:
+    enabled: true
+    expire-seconds: 300
+    # 演示环境如需在接口响应中直接拿到验证码答案做联调，可临时设为 true；默认关闭
+    dev-return-code: false
+  # 忘记密码：重置码有效期 + 开发模式返回重置码（默认关闭；本地联调可临时设为 true）
+  password-reset:
+    expire-seconds: 600
+    dev-return-code: false
+    max-attempts: 5
+  order:
+    expire-minutes: 15
+    refund-before-minutes: 30
+  schedule:
+    clean-minutes: 15
+
+# Knife4j / springdoc
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+logging:
+  level:
+    root: info
+    com.guangyu.cinema: info
+    com.guangyu.cinema.mapper: info

@@ -1,0 +1,20 @@
+# 依赖与构建产物
+node_modules/
+vue/dist/
+springboot/target/
+*.log
+
+# 上传的用户文件（保留 uploads/demo 演示素材）
+uploads/2026/
+uploads/2027/
+
+tools/out/
+
+# 个人/本地环境（不随仓库分发）
+.idea/
+*.iml
+.memsearch/
+record-demo-a/out/
+db/local.env
+local.env.bat
+record-demo-a/files/too-big.png

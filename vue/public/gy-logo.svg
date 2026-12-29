@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="光屿影院">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9e6fb"/>
+      <stop offset="0.55" stop-color="#7fc6ea"/>
+      <stop offset="1" stop-color="#5aa8d8"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffdf6"/>
+      <stop offset="0.55" stop-color="#ffe7b4"/>
+      <stop offset="1" stop-color="#ffd58f"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="19" fill="url(#sky)"/>
+  <circle cx="45" cy="19" r="10.5" fill="#fff4dc" opacity="0.38"/>
+  <circle cx="45" cy="19" r="6.8" fill="url(#sun)"/>
+  <path d="M 12 42 Q 20 31 29 37 Q 36 41 43 35 Q 49 30 53 36 L 53 45 Q 44 49 35 46 Q 26 43 19 47 Q 15 49 11 47 Z" fill="#fffdf8" opacity="0.96"/>
+  <path d="M 11 48 Q 22 44 32 48 T 53 46" fill="none" stroke="#d8f2ff" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+  <path d="M 17 55 Q 26 52 34 55 T 49 54" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="16" cy="18" r="2.2" fill="#ffffff" opacity="0.8"/>
+  <path d="M 22 12.5 l 1.1 2.6 2.6 1.1 -2.6 1.1 -1.1 2.6 -1.1 -2.6 -2.6 -1.1 2.6 -1.1 z" fill="#fff8ea" opacity="0.85"/>
+</svg>

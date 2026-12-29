@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.guangyu.cinema.mapper.ScheduleMapper">
+
+    <!-- 排片时间冲突检测：同一影厅、未取消、时间段重叠 -->
+    <select id="selectConflicts" resultType="com.guangyu.cinema.entity.Schedule">
+        SELECT * FROM gy_schedule
+        WHERE hall_id = #{hallId}
+          AND status &lt;&gt; 0
+          AND start_time &lt; #{end}
+          AND end_time &gt; #{start}
+        <if test="excludeId != null">
+            AND id &lt;&gt; #{excludeId}
+        </if>
+        ORDER BY start_time ASC
+    </select>
+
+</mapper>
